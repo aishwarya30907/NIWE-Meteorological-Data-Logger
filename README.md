@@ -1,45 +1,48 @@
 # NIWE Meteorological Data Logger
 
-A simulation-based meteorological data logging system developed using **Arduino Uno, Proteus 8 Professional and Python**. The project simulates the acquisition of environmental parameters, processes sensor readings into a structured dataset, and presents the results through a custom graphical dashboard.
+A simulation-based meteorological data logging system developed using **Arduino Uno, Proteus 8 Professional and Python**.
+
+The project simulates the acquisition of environmental parameters, processes sensor readings into a structured dataset, and presents the results through a custom graphical dashboard.
 
 ## Project Overview
 
-Meteorological monitoring involves collecting environmental parameters such as wind speed, wind direction, temperature, humidity and atmospheric pressure.
+Meteorological monitoring involves collecting environmental parameters such as wind frequency, wind direction, temperature, humidity and atmospheric pressure.
 
-This project explores a basic meteorological data logger through circuit simulation and offline data analysis. Sensor readings are generated in Proteus, processed using Arduino programming, collected through the Virtual Terminal, and analysed using Python.
+This project explores a basic meteorological data logger through circuit simulation and offline data analysis.
 
-The project is developed as an individual engineering project for learning and demonstrating embedded systems, sensor interfacing, simulation and data visualisation.
+Sensor readings are generated in Proteus, processed using Arduino programming, collected through the Virtual Terminal, and analysed using Python.
 
 ## System Architecture
 
-**Data acquisition → Data processing → Data cleaning → Visualisation**
+**Data Acquisition → Embedded Processing → Data Cleaning → Data Visualisation**
 
-1. **Sensor simulation:** Environmental sensors are interfaced with an Arduino Uno in Proteus.
-2. **Embedded processing:** Arduino code reads sensor values and formats the measurements.
-3. **Data collection:** Readings are displayed through the Proteus Virtual Terminal.
-4. **Data cleaning:** Python processes the raw readings and generates a structured CSV dataset.
-5. **Visualisation:** A custom Python dashboard presents the processed data through instrument readouts, graphs and a data explorer.
+1. Sensor readings are generated through the Proteus simulation.
+2. Arduino processes the sensor values.
+3. Readings are displayed through the Virtual Terminal.
+4. Python cleans and validates the raw data.
+5. A custom Tkinter dashboard visualises the processed dataset.
 
-## Components and Technologies
+## Technologies Used
 
-### Hardware components simulated in Proteus
+| Technology | Purpose |
+|---|---|
+| Arduino Uno R3 | Embedded data acquisition |
+| Proteus 8 Professional | Circuit simulation |
+| Arduino IDE | Embedded programming |
+| Python 3.13 | Data processing and visualisation |
+| Tkinter | Graphical dashboard |
+| CSV | Structured data storage |
+
+## Simulated Components
 
 - Arduino Uno R3
 - Anemometer
 - Wind vane
 - DHT22 temperature and humidity sensor
 - LM35 temperature sensor
-- BMP280 pressure sensor
+- BMP280 atmospheric pressure sensor
 - 16×2 LCD
 - Virtual Terminal
-
-### Software and tools
-
-- Proteus 8 Professional
-- Arduino IDE
-- Python 3.13
-- Tkinter
-- Python standard libraries
 
 ## Monitored Parameters
 
@@ -53,7 +56,31 @@ The project is developed as an individual engineering project for learning and d
 
 Wind direction is classified into eight directional sectors. Wind frequency is recorded in Hz and is not presented as calibrated wind speed in km/h.
 
-## Python Data Processing
+## Proteus Simulation
+
+The complete circuit is developed and simulated using Proteus 8 Professional.
+
+The simulation displays sensor readings through the LCD and Virtual Terminal.
+
+See the `Proteus` folder for the project file and simulation screenshot.
+
+## Python Dashboard
+
+A custom Tkinter dashboard was developed to present and analyse the cleaned meteorological dataset.
+
+### Dashboard Overview
+
+![NIWE Dashboard Overview](Screenshots/NIWE_Dashboard_Overview.png)
+
+### Data Analysis
+
+![NIWE Data Analysis](Screenshots/NIWE_Data_Analysis.png)
+
+### Sensor Analysis
+
+![NIWE Sensor Analysis](Screenshots/NIWE_Sensor_Analysis.png)
+
+## Data Processing
 
 The Python data cleaner processes the raw Virtual Terminal output and generates a structured CSV dataset.
 
@@ -68,18 +95,7 @@ The cleaned dataset contains the following fields:
 - `Humidity_RH`
 - `Pressure_hPa`
 
-The dashboard uses this cleaned dataset for offline analysis and visualisation.
-
-## Dashboard Features
-
-The custom Tkinter dashboard includes:
-
-- Meteorological parameter readouts
-- Wind frequency trend graph
-- Wind direction sector distribution
-- Temperature, humidity and pressure summaries
-- Parameter trend explorer
-- Searchable data records
+Both raw and cleaned datasets are available in the `Dataset` folder.
 
 ## Repository Structure
 
@@ -87,33 +103,17 @@ The custom Tkinter dashboard includes:
 NIWE-Meteorological-Data-Logger/
 │
 ├── Arduino/
-│   └── NIWE_data_logger_ino.ino
-│
 ├── Dataset/
-│   ├── NIWE_raw_data.txt
-│   └── NIWE_cleaned_data.csv
-│
 ├── Proteus/
-│   ├── NIWE-project.pdsprj
-│   └── NIWE_running_simulation.png
-│
 ├── Python/
-│   ├── niwe_data_cleaner.py
-│   └── niwe_dashboard.py
-│
 ├── Screenshots/
-│   ├── Dashboard_part_1.png
-│   ├── Dashboard_part_2.png
-│   └── Dashboard_part_3.png
-│
+├── LICENSE
 └── README.md
 ```
 
-*The filenames shown above illustrate the intended organisation. Refer to the repository for the actual filenames.*
-
 ## Running the Python Programs
 
-**Requirements:** Python 3.13 or a compatible Python version. The programs use Python's built-in libraries and do not require external packages.
+**Requirements:** Python 3.13 or a compatible version. The programs use Python's built-in libraries and do not require external packages.
 
 1. Download or clone this repository.
 2. Keep the raw dataset and Python scripts in their respective folders.
@@ -144,4 +144,4 @@ Developed as an individual engineering project exploring embedded systems, meteo
 
 ---
 
-**Note:** This is an independent educational and engineering project. It is not an official NIWE product and is not affiliated with or endorsed by NIWE.
+**Disclaimer:** This is an independent educational and engineering project. It is not an official NIWE product and is not affiliated with or endorsed by NIWE.
